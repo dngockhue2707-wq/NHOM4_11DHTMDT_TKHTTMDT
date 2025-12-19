@@ -1,0 +1,489 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\TiemSachWeb.bundle.scp.css",
+      "PackagePath": "staticwebassets\\TiemSachWeb.bundle.scp.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\css\\layout.css",
+      "PackagePath": "staticwebassets\\css\\layout.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\css\\sach.css",
+      "PackagePath": "staticwebassets\\css\\sach.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\logo\\logo.png",
+      "PackagePath": "staticwebassets\\images\\logo\\logo.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\7_habits.png",
+      "PackagePath": "staticwebassets\\images\\sach\\7_habits.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\bi_mat_may_man.png",
+      "PackagePath": "staticwebassets\\images\\sach\\bi_mat_may_man.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\bo_gia.png",
+      "PackagePath": "staticwebassets\\images\\sach\\bo_gia.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\buddhas_brain.png",
+      "PackagePath": "staticwebassets\\images\\sach\\buddhas_brain.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\c_programming_language.png",
+      "PackagePath": "staticwebassets\\images\\sach\\c_programming_language.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\chi_pheo.png",
+      "PackagePath": "staticwebassets\\images\\sach\\chi_pheo.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\chien_tranh_hoa_binh.png",
+      "PackagePath": "staticwebassets\\images\\sach\\chien_tranh_hoa_binh.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\clean_code.png",
+      "PackagePath": "staticwebassets\\images\\sach\\clean_code.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\code_complete.png",
+      "PackagePath": "staticwebassets\\images\\sach\\code_complete.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\conan1.png",
+      "PackagePath": "staticwebassets\\images\\sach\\conan1.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\dac_nhan_tam.png",
+      "PackagePath": "staticwebassets\\images\\sach\\dac_nhan_tam.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\dam_bi_ghet.png",
+      "PackagePath": "staticwebassets\\images\\sach\\dam_bi_ghet.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\database_system_concepts.png",
+      "PackagePath": "staticwebassets\\images\\sach\\database_system_concepts.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\demen.png",
+      "PackagePath": "staticwebassets\\images\\sach\\demen.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\doi_gio_hu.png",
+      "PackagePath": "staticwebassets\\images\\sach\\doi_gio_hu.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\doraemon1.png",
+      "PackagePath": "staticwebassets\\images\\sach\\doraemon1.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\goodnight_moon.png",
+      "PackagePath": "staticwebassets\\images\\sach\\goodnight_moon.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\hai_so_phan.png",
+      "PackagePath": "staticwebassets\\images\\sach\\hai_so_phan.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\hoa_mong_ao.png",
+      "PackagePath": "staticwebassets\\images\\sach\\hoa_mong_ao.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\hoa_vang.png",
+      "PackagePath": "staticwebassets\\images\\sach\\hoa_vang.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\hoang_tu_be.png",
+      "PackagePath": "staticwebassets\\images\\sach\\hoang_tu_be.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\kinh_van_hoa1.png",
+      "PackagePath": "staticwebassets\\images\\sach\\kinh_van_hoa1.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\lam_chu_tu_duy.png",
+      "PackagePath": "staticwebassets\\images\\sach\\lam_chu_tu_duy.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\lao_hac.png",
+      "PackagePath": "staticwebassets\\images\\sach\\lao_hac.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\mat_biec.png",
+      "PackagePath": "staticwebassets\\images\\sach\\mat_biec.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\mindsight.png",
+      "PackagePath": "staticwebassets\\images\\sach\\mindsight.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\networking_topdown.png",
+      "PackagePath": "staticwebassets\\images\\sach\\networking_topdown.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\nghe_thuat_tinh_te.png",
+      "PackagePath": "staticwebassets\\images\\sach\\nghe_thuat_tinh_te.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\nghi_giau_lam_giau.png",
+      "PackagePath": "staticwebassets\\images\\sach\\nghi_giau_lam_giau.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\nghin_le_mot.png",
+      "PackagePath": "staticwebassets\\images\\sach\\nghin_le_mot.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\nha_gia_kim.png",
+      "PackagePath": "staticwebassets\\images\\sach\\nha_gia_kim.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\nhung_ngay_tho_au.png",
+      "PackagePath": "staticwebassets\\images\\sach\\nhung_ngay_tho_au.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\onepiece1.png",
+      "PackagePath": "staticwebassets\\images\\sach\\onepiece1.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\python_crash_course.png",
+      "PackagePath": "staticwebassets\\images\\sach\\python_crash_course.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\queen_pirate_isle.png",
+      "PackagePath": "staticwebassets\\images\\sach\\queen_pirate_isle.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\quoc_gia_khoi_nghiep.png",
+      "PackagePath": "staticwebassets\\images\\sach\\quoc_gia_khoi_nghiep.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\rung_na_uy.png",
+      "PackagePath": "staticwebassets\\images\\sach\\rung_na_uy.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\sapiens.png",
+      "PackagePath": "staticwebassets\\images\\sach\\sapiens.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\shin1.png",
+      "PackagePath": "staticwebassets\\images\\sach\\shin1.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\sung_vi_trung_thep.png",
+      "PackagePath": "staticwebassets\\images\\sach\\sung_vi_trung_thep.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\tatden.png",
+      "PackagePath": "staticwebassets\\images\\sach\\tatden.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\tddv1.png",
+      "PackagePath": "staticwebassets\\images\\sach\\tddv1.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\tddv_khoahoc1.png",
+      "PackagePath": "staticwebassets\\images\\sach\\tddv_khoahoc1.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\the_gioi_phang.png",
+      "PackagePath": "staticwebassets\\images\\sach\\the_gioi_phang.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\thoi_quen_nguyen_tu.png",
+      "PackagePath": "staticwebassets\\images\\sach\\thoi_quen_nguyen_tu.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\thuc_tinh_mds.png",
+      "PackagePath": "staticwebassets\\images\\sach\\thuc_tinh_mds.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\tieng_chim_hot.png",
+      "PackagePath": "staticwebassets\\images\\sach\\tieng_chim_hot.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\tinh_lang.png",
+      "PackagePath": "staticwebassets\\images\\sach\\tinh_lang.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\truyen_kieu.png",
+      "PackagePath": "staticwebassets\\images\\sach\\truyen_kieu.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\tu_duy_trieu_phu.png",
+      "PackagePath": "staticwebassets\\images\\sach\\tu_duy_trieu_phu.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\vo_nhat.png",
+      "PackagePath": "staticwebassets\\images\\sach\\vo_nhat.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\vu_tru_a_z.png",
+      "PackagePath": "staticwebassets\\images\\sach\\vu_tru_a_z.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\images\\sach\\vu_tru_vo_hat_de.png",
+      "PackagePath": "staticwebassets\\images\\sach\\vu_tru_vo_hat_de.png"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "D:\\HK1_2025_nam4\\tktmdt_web_ck\\TiemSachWeb\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.TiemSachWeb.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.TiemSachWeb.props",
+      "PackagePath": "build\\TiemSachWeb.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.TiemSachWeb.props",
+      "PackagePath": "buildMultiTargeting\\TiemSachWeb.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.TiemSachWeb.props",
+      "PackagePath": "buildTransitive\\TiemSachWeb.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

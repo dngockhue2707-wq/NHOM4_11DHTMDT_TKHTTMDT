@@ -1,0 +1,80 @@
+@model IEnumerable<TiemSachWeb.Models.LichSuDonHang>
+
+@{
+    Layout = "_AdminLayout";    
+    ViewData["Title"] = "Lịch sử trạng thái đơn hàng";
+    var don = ViewBag.DonHang as TiemSachWeb.Models.DonHang;
+}
+
+<h3 class="mb-4 fw-bold">Lịch sử trạng thái đơn hàng #@don?.Id</h3>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap mb-2">
+            <div>
+                <div class="mb-1">
+                    <span class="text-muted">Khách hàng: </span>
+                    <span class="fw-semibold">
+                        @(don?.TaiKhoan?.HoTen ?? don?.TaiKhoan?.Email)
+                    </span>
+                    @if (don?.TaiKhoan?.HoTen != null)
+                    {
+                        <span class="text-muted small ms-2">@don.TaiKhoan.Email</span>
+                    }
+                </div>
+                <div class="text-muted">
+                    Ngày đặt: @don?.NgayDat?.ToString("dd/MM/yyyy HH:mm")
+                </div>
+            </div>
+
+            <div class="mt-2 mt-md-0 text-md-end">
+                <div class="mb-1">
+                    <span class="text-muted">Địa chỉ giao: </span>
+                    <span class="fw-semibold">@don?.DiaChiGiao</span>
+                </div>
+                <div class="text-muted">
+                    Hình thức thanh toán: @don?.HinhThucThanhToan
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Chưa có lịch sử.</p>
+}
+else
+{
+    <table class="table table-hover table-bordered align-middle shadow-sm">
+        <thead class="table-light">
+            <tr class="fw-semibold text-secondary">
+                <th style="width: 220px;">Thời gian</th>
+                <th style="width: 180px;">Trạng thái</th>
+                <th>Ghi chú</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var ls in Model.OrderByDescending(x => x.NgayCapNhat))
+        {
+            <tr>
+                <td>@ls.NgayCapNhat?.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    <span class="badge
+                        @(ls.TrangThai == "Hoàn thành" ? "bg-success" :
+                          ls.TrangThai == "Đang giao" ? "bg-info text-dark" :
+                          ls.TrangThai == "Đang xử lý" ? "bg-warning text-dark" :
+                          "bg-secondary")">
+                        @ls.TrangThai
+                    </span>
+                </td>
+                <td>@ls.GhiChu</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-outline-secondary mt-3" asp-action="ChiTiet" asp-route-id="@don?.Id">
+    Quay lại chi tiết đơn hàng
+</a>

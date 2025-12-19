@@ -1,0 +1,44 @@
+@model TiemSachWeb.Models.NguoiGiaoHang
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Sửa người giao hàng";
+    string[] dsTrangThai = new[] { "Rảnh", "Đang giao", "Tạm nghỉ" };
+}
+
+<form method="post" class="card shadow-sm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Họ tên</label>
+                <input class="form-control" asp-for="HoTen" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Số điện thoại</label>
+                <input class="form-control" asp-for="SoDienThoai" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Biển số xe</label>
+                <input class="form-control" asp-for="BienSoXe" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Khu vực</label>
+                <input class="form-control" asp-for="KhuVuc" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Trạng thái</label>
+                <select class="form-select" asp-for="TrangThai">
+                    @foreach (var t in dsTrangThai)
+                    {
+                        <option value="@t" selected="@(Model.TrangThai == t ? "selected" : null)">@t</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Cập nhật</button>
+        <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+    </div>
+</form>

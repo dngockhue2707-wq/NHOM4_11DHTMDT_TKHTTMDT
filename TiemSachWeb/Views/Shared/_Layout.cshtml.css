@@ -1,0 +1,113 @@
+﻿/* ===== BODY & FONT ===== */
+html {
+    font-size: 14px;
+}
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f5f7;
+    color: #111827;
+}
+
+/* ===== LINK / BUTTON DEFAULT ===== */
+a {
+    color: #2563eb;
+}
+a:hover {
+    color: #1d4ed8;
+}
+
+/* ===== NAVBAR (gradient xanh tím) ===== */
+.navbar-main {
+    background: linear-gradient(90deg, #2563eb, #4f46e5);
+}
+.navbar-main .navbar-brand,
+.navbar-main .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+.navbar-main .nav-link:hover {
+    color: #dbeafe !important;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+    background: #eef2ff;
+}
+.page-header-title {
+    color: #4338ca;
+    font-weight: 600;
+}
+
+/* ===== BUTTON TÌM KIẾM ===== */
+.btn-main {
+    background: #22c55e;
+    color: #ffffff;
+    border: none;
+}
+.btn-main:hover {
+    background: #16a34a;
+}
+
+/* ===== CARD SÁCH ===== */
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* ===== FOOTER ===== */
+.footer-main {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+.footer-brand {
+    font-weight: 700;
+    color: #38bdf8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.footer-title {
+    font-weight: 600;
+    color: #a5b4fc;
+}
+.footer-link {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+.footer-link:hover {
+    color: #38bdf8;
+}
+.footer-divider {
+    border-color: #475569;
+}
+
+/* ===== BACK TO TOP BUTTON ===== */
+.btn-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #ec4899);
+    color: #ffffff;
+    font-size: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.45);
+    z-index: 9999;
+}
+.btn-top.show {
+    display: flex;
+}
+.btn-top:hover {
+    filter: brightness(1.05);
+}

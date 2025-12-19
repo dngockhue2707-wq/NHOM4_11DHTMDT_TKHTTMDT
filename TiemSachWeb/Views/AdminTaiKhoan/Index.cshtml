@@ -1,0 +1,109 @@
+@model IEnumerable<TiemSachWeb.Models.TaiKhoan>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý tài khoản";
+    var q = ViewBag.Q as string;
+    var role = ViewBag.Role as string;
+    bool? khoa = ViewBag.Khoa as bool?;
+}
+
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">@TempData["Err"]</div>
+}
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="q" class="form-control" value="@q" placeholder="Tìm theo họ tên / email / SĐT" />
+    </div>
+
+    <div class="col-md-3">
+        <select name="role" class="form-select">
+            <option value="">Tất cả vai trò</option>
+            <option value="Admin" selected="@(role == "Admin" ? "selected" : null)">Admin</option>
+            <option value="User" selected="@(role == "User" ? "selected" : null)">User</option>
+            <option value="Shipper" selected="@(role == "Shipper" ? "selected" : null)">Shipper</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <select name="khoa" class="form-select">
+            <option value="">Tất cả trạng thái</option>
+            <option value="false" selected="@(khoa.HasValue && khoa.Value == false ? "selected" : null)">Hoạt động</option>
+            <option value="true" selected="@(khoa.HasValue && khoa.Value == true ? "selected" : null)">Bị khóa</option>
+        </select>
+    </div>
+
+    <div class="col-md-2 d-grid">
+        <button class="btn btn-primary">Lọc</button>
+    </div>
+</form>
+
+<table class="table table-bordered align-middle">
+    <thead class="table-light">
+        <tr class="fw-semibold text-secondary">
+            <th>Họ tên</th>
+            <th>Tài khoản</th>
+            <th>Vai trò</th>
+            <th>Trạng thái</th>
+            <th style="width:240px;">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.HoTen</td>
+                <td>@t.Email</td>
+
+                <td>
+                    @if (t.VaiTro == "Admin")
+                    {
+                        <span class="badge bg-dark">Admin</span>
+                    }
+                    else if (t.VaiTro == "Shipper")
+                    {
+                        <span class="badge bg-info text-dark">Shipper</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">User</span>
+                    }
+                </td>
+
+                <td>
+                    @if (t.IsKhoa)
+                    {
+                        <span class="badge bg-danger">Bị khóa</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Hoạt động</span>
+                    }
+                </td>
+
+                <td class="text-nowrap">
+                    <form asp-action="DoiRole" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@t.Id" />
+                        <button class="btn btn-sm btn-outline-dark">Đổi role</button>
+                    </form>
+
+                    <form asp-action="DoiKhoa" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@t.Id" />
+                        <button class="btn btn-sm btn-warning">@(t.IsKhoa ? "Mở" : "Khóa")</button>
+                    </form>
+
+                    <form asp-action="Xoa" method="post" class="d-inline"
+                          onsubmit="return confirm('Xóa tài khoản này?');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@t.Id" />
+                        <button class="btn btn-sm btn-danger">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

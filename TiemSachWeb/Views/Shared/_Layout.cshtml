@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Tiệm sách online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/layout.css" />
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body class="d-flex flex-column min-vh-100 app-body">
+
+    <header class="app-header">
+        <nav class="navbar navbar-expand-lg navbar-main shadow-sm">
+            <div class="container">
+                <a class="navbar-brand brand" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo/logo.png" alt="Tiệm Sách Online" class="brand-logo" />
+                    <span class="brand-text">Tiệm Sách</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-main" asp-action="Index" asp-controller="Home">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-main" asp-action="Index" asp-controller="Sach">Sách</a>
+                        </li>
+                    </ul>
+
+                    <form asp-controller="Sach" asp-action="Index" method="get" class="d-flex me-lg-3 my-2 my-lg-0 search-bar">
+                        <div class="search-wrap">
+                            <i class="bi bi-search search-ico"></i>
+                            <input class="form-control form-control-sm search-input" name="search" placeholder="Tìm sách..." />
+                        </div>
+                        <button class="btn btn-main btn-sm ms-2" type="submit">Tìm</button>
+                    </form>
+
+                    <ul class="navbar-nav align-items-center ms-lg-1 gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link icon-link" asp-controller="GioHang" asp-action="Index" aria-label="Giỏ hàng">
+                                <i class="bi bi-cart3 fs-5"></i>
+                            </a>
+                        </li>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center user-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <span class="user-badge">
+                                        <i class="bi bi-person-circle"></i>
+                                    </span>
+                                    <span class="user-name">@User.Identity.Name</span>
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end dropdown-card">
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li class="dropdown-title">Quản trị</li>
+
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="AdminSach" asp-action="Index">
+                                                <i class="bi bi-journal-bookmark me-2"></i>Quản lý sách
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="AdminNhapKho" asp-action="Index">
+                                                <i class="bi bi-box-seam me-2"></i>Quản lý nhập kho
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="AdminDonHang" asp-action="Index">
+                                                <i class="bi bi-receipt me-2"></i>Quản lý đơn hàng
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="AdminNguoiGiaoHang" asp-action="Index">
+                                                <i class="bi bi-truck me-2"></i>Người giao hàng
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="AdminTaiKhoan" asp-action="Index">
+                                                <i class="bi bi-people me-2"></i>Tài khoản
+                                            </a>
+                                        </li>
+
+                                        <li><hr class="dropdown-divider" /></li>
+                                    }
+
+                                    @if (User.IsInRole("Shipper"))
+                                    {
+                                        <li class="dropdown-title">Người giao hàng</li>
+
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="NguoiGiaoHang" asp-action="Dashboard">
+                                                <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="NguoiGiaoHang" asp-action="Don">
+                                                <i class="bi bi-receipt me-2"></i>Đơn được giao
+                                            </a>
+                                        </li>
+
+                                        <li><hr class="dropdown-divider" /></li>
+                                    }
+
+                                    @if (!User.IsInRole("Shipper"))
+                                    {
+                                        <li class="dropdown-title">Tài khoản</li>
+
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="DonHang" asp-action="LichSu">
+                                                <i class="bi bi-bag-check me-2"></i>Đơn hàng của tôi
+                                            </a>
+                                        </li>
+
+                                        <li><hr class="dropdown-divider" /></li>
+                                    }
+
+                                    <li>
+                                        <a class="dropdown-item text-danger" asp-controller="TaiKhoan" asp-action="DangXuat">
+                                            <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
+                                        </a>
+                                    </li>
+
+                                </ul>
+
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-main" asp-controller="TaiKhoan" asp-action="DangNhap">Đăng nhập</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-outline-main btn-sm ms-1" asp-controller="TaiKhoan" asp-action="DangKy">Đăng ký</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+            @if (ViewData["HidePageHeader"] as bool? != true)
+            {
+                <div class="page-header">
+                    <div class="container">
+                        <div class="page-header-inner">
+                            <div>
+                                <h2 class="page-header-title">@ViewData["Title"]</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+    <main class="container flex-grow-1 pb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-main mt-auto">
+        <div class="container">
+            <div class="row gy-3">
+                <div class="col-md-4">
+                    <h6 class="footer-brand">Tiệm Sách Online</h6>
+                    <p class="small text-muted mb-0">Nền tảng bán sách in và sách điện tử dành cho sinh viên và người yêu sách.</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="footer-title">Liên hệ</h6>
+                    <div class="footer-item"><i class="bi bi-envelope"></i><span>support@tiemsach.com</span></div>
+                    <div class="footer-item"><i class="bi bi-telephone"></i><span>0123 456 789</span></div>
+                    <div class="footer-item"><i class="bi bi-geo-alt"></i><span>TP. Hồ Chí Minh</span></div>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="footer-title">Liên kết nhanh</h6>
+                    <a class="footer-link" asp-controller="Sach" asp-action="Index">Danh sách sách</a>
+                    <a class="footer-link" asp-controller="GioHang" asp-action="Index">Giỏ hàng</a>
+                    <a class="footer-link" asp-controller="DonHang" asp-action="LichSu">Đơn hàng của tôi</a>
+                    <a class="footer-link" asp-controller="TaiKhoan" asp-action="DangNhap">Tài khoản</a>
+                </div>
+            </div>
+
+            <hr class="footer-divider" />
+
+            <div class="footer-bottom">
+                <span>© @DateTime.Now.Year Tiệm Sách Online</span>
+                <span class="text-muted">Tiemsachcosach</span>
+            </div>
+        </div>
+    </footer>
+
+    <button id="btnTop" class="btn-top" type="button" aria-label="Lên đầu trang">
+        <i class="bi bi-chevron-up"></i>
+        <span>Lên đầu trang</span>
+    </button>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

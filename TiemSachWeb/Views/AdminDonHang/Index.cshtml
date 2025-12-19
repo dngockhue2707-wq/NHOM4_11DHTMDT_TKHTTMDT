@@ -1,0 +1,94 @@
+@model IEnumerable<TiemSachWeb.Models.DonHang>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý đơn hàng";
+    var trangThaiList = ViewBag.TrangThaiList as List<string>;
+    var trangThai = ViewBag.TrangThai as string;
+}
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-3">
+        <select name="trangThai" class="form-select">
+            <option value="">Tất cả trạng thái</option>
+            @if (trangThaiList != null)
+            {
+                foreach (var t in trangThaiList)
+                {
+                    <option value="@t" selected="@(trangThai == t ? "selected" : null)">@t</option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Lọc</button>
+    </div>
+</form>
+
+<table class="table table-hover table-bordered align-middle shadow-sm">
+    <thead class="table-light">
+        <tr class="fw-semibold text-secondary">
+            <th style="width: 90px;">Mã đơn</th>
+            <th>Khách hàng</th>
+            <th style="width: 180px;">Ngày đặt</th>
+            <th style="width: 150px;">Trạng thái</th>
+            <th style="width: 200px;">Người giao</th>
+            <th style="width: 150px;">Tổng tiền</th>
+            <th style="width: 110px;"></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td class="fw-bold">#@d.Id</td>
+
+                <td>
+                    <div class="fw-semibold">@((d.TaiKhoan?.HoTen ?? d.TaiKhoan?.Email))</div>
+                    @if (d.TaiKhoan?.HoTen != null)
+                    {
+                        <div class="text-muted small">@d.TaiKhoan.Email</div>
+                    }
+                </td>
+
+                <td>@d.NgayDat?.ToString("dd/MM/yyyy HH:mm")</td>
+
+                <td>
+                    <span class="badge 
+                        @(d.TrangThai == "Hoàn thành" ? "bg-success" :
+                          d.TrangThai == "Đang giao" ? "bg-info text-dark" :
+                          d.TrangThai == "Đang xử lý" ? "bg-warning text-dark" :
+                          "bg-secondary")">
+                        @d.TrangThai
+                    </span>
+                </td>
+
+                <td>
+                    @if (d.NguoiGiaoHang != null)
+                    {
+                        <div class="fw-semibold">@d.NguoiGiaoHang.HoTen</div>
+                        <div class="text-muted small">@d.NguoiGiaoHang.SoDienThoai</div>
+                    }
+                    else
+                    {
+                        <span class="badge bg-light text-dark border">Chưa phân công</span>
+                    }
+                </td>
+
+                <td class="fw-bold text-danger">
+                    @((d.TongTien ?? 0).ToString("n0")) đ
+                </td>
+
+                <td>
+                    <a class="btn btn-sm btn-outline-primary w-100"
+                       asp-action="ChiTiet" asp-route-id="@d.Id">
+                        Chi tiết
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,125 @@
+@model TiemSachWeb.Models.DonHang
+@{
+    Layout = "_NguoiGiaoHangLayout";
+    ViewData["Title"] = "Chi tiết đơn";
+
+    bool dangChoNhan = Model.TrangThai == "Chờ nhận";
+    bool ketThuc =
+        Model.TrangThai == "Hoàn thành" ||
+        Model.TrangThai == "Đã hủy" ||
+        Model.TrangThai == "Giao thất bại";
+}
+
+<h3 class="mb-3 fw-bold">Chi tiết đơn #@Model.Id</h3>
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">@TempData["Ok"]</div>
+}
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">@TempData["Err"]</div>
+}
+
+<div class="row g-3">
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <div class="mb-2"><span class="text-muted">Trạng thái:</span> <span class="fw-bold">@Model.TrangThai</span></div>
+                <div class="mb-2"><span class="text-muted">Địa chỉ giao:</span> <span class="fw-semibold">@Model.DiaChiGiao</span></div>
+                <div class="mb-2"><span class="text-muted">Tổng tiền:</span> <span class="fw-bold">@(Model.TongTien?.ToString("N0"))</span></div>
+                <div class="mb-2"><span class="text-muted">Thanh toán:</span> <span class="fw-semibold">@Model.HinhThucThanhToan</span></div>
+                <div class="mb-2"><span class="text-muted">Ghi chú:</span> <span>@Model.GhiChu</span></div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Sản phẩm</h5>
+                <table class="table table-bordered align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sách</th>
+                            <th style="width:120px;">SL</th>
+                            <th style="width:160px;">Đơn giá</th>
+                            <th style="width:160px;">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var ct in Model.ChiTietDonHangs)
+                    {
+                        <tr>
+                            <td>@ct.Sach?.TenSach</td>
+                            <td>@ct.SoLuong</td>
+                            <td>@(ct.Gia?.ToString("N0"))</td>
+                            <td>@(((ct.SoLuong ?? 0) * (ct.Gia ?? 0)).ToString("N0"))</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Thao tác</h5>
+
+                @if (dangChoNhan)
+                {
+                    <form method="post" asp-action="NhanDon">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button class="btn btn-success w-100" type="submit">Nhận đơn</button>
+                    </form>
+                }
+                else if (ketThuc)
+                {
+                    <div class="alert alert-warning mb-0">
+                        Đơn đã kết thúc (<b>@Model.TrangThai</b>). Không thể cập nhật thêm.
+                    </div>
+                }
+                else
+                {
+                    <form method="post" asp-action="CapNhatTrangThai" class="vstack gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        <select class="form-select" name="trangThai">
+                            <option value="Đang giao" selected="@(Model.TrangThai == "Đang giao" ? "selected" : null)">Đang giao</option>
+                            <option value="Hoàn thành" selected="@(Model.TrangThai == "Hoàn thành" ? "selected" : null)">Hoàn thành</option>
+                            <option value="Giao thất bại" selected="@(Model.TrangThai == "Giao thất bại" ? "selected" : null)">Giao thất bại</option>
+                        </select>
+
+                        <input class="form-control" name="ghiChu" placeholder="Ghi chú (tuỳ chọn)" />
+                        <button class="btn btn-primary" type="submit">Cập nhật</button>
+                    </form>
+                }
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Lịch sử trạng thái</h5>
+                @if (Model.LichSuDonHangs == null || !Model.LichSuDonHangs.Any())
+                {
+                    <div class="text-muted">Chưa có lịch sử.</div>
+                }
+                else
+                {
+                    <ul class="list-group">
+                        @foreach (var ls in Model.LichSuDonHangs.OrderByDescending(x => x.NgayCapNhat))
+                        {
+                            <li class="list-group-item">
+                                <div class="fw-bold">@ls.TrangThai</div>
+                                <div class="text-muted small">@(ls.NgayCapNhat?.ToString("dd/MM/yyyy HH:mm"))</div>
+                                <div>@ls.GhiChu</div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

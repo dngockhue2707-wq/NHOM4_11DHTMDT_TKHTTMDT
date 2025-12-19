@@ -1,0 +1,30 @@
+@model TiemSachWeb.Models.Sach
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Xóa sách";
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@err.ErrorMessage</div>
+        }
+    </div>
+}
+
+<p>Bạn có chắc muốn xóa sách sau?</p>
+
+<ul>
+    <li>Tên: <strong>@Model.TenSach</strong></li>
+    <li>Tác giả: @Model.TacGia</li>
+    <li>Thể loại: @Model.TheLoai</li>
+</ul>
+
+<form asp-action="Xoa" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a class="btn btn-secondary" asp-action="Index">Hủy</a>
+</form>

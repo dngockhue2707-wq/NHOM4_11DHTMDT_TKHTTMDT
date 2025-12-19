@@ -1,0 +1,83 @@
+@model IEnumerable<TiemSachWeb.Models.DonHang>
+@{
+    Layout = "_NguoiGiaoHangLayout";
+    ViewData["Title"] = "Dashboard Người giao hàng";
+}
+
+<div class="text-muted mb-4">Theo dõi nhanh đơn được phân công</div>
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">@TempData["Ok"]</div>
+}
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">@TempData["Err"]</div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm"><div class="card-body">
+            <div class="text-muted">Chờ nhận</div>
+            <div class="fs-3 fw-bold">@ViewBag.ChoNhan</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm"><div class="card-body">
+            <div class="text-muted">Đang giao</div>
+            <div class="fs-3 fw-bold">@ViewBag.DangGiao</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm"><div class="card-body">
+            <div class="text-muted">Hoàn thành</div>
+            <div class="fs-3 fw-bold">@ViewBag.HoanThanh</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm"><div class="card-body">
+            <div class="text-muted">Giao thất bại</div>
+            <div class="fs-3 fw-bold">@ViewBag.ThatBai</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="d-flex gap-2 mb-3 flex-wrap">
+    <a class="btn btn-outline-primary" asp-action="Don">Tất cả</a>
+    <a class="btn btn-outline-success" asp-action="Don" asp-route-trangThai="Chờ nhận">Chờ nhận</a>
+    <a class="btn btn-outline-warning" asp-action="Don" asp-route-trangThai="Đang giao">Đang giao</a>
+    <a class="btn btn-outline-dark" asp-action="Don" asp-route-trangThai="Hoàn thành">Hoàn thành</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="fw-bold mb-3">10 đơn gần đây</h5>
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:90px;">Mã</th>
+                    <th style="width:170px;">Ngày đặt</th>
+                    <th style="width:160px;">Tổng tiền</th>
+                    <th>Địa chỉ</th>
+                    <th style="width:140px;">Trạng thái</th>
+                    <th style="width:120px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td>#@x.Id</td>
+                    <td>@(x.NgayDat?.ToString("dd/MM/yyyy HH:mm"))</td>
+                    <td>@(x.TongTien?.ToString("N0"))</td>
+                    <td>@x.DiaChiGiao</td>
+                    <td>@x.TrangThai</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary" asp-action="ChiTiet" asp-route-id="@x.Id">Chi tiết</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

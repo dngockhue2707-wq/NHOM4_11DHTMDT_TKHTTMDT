@@ -1,0 +1,66 @@
+.home-section {
+    padding-bottom: 1rem;
+}
+
+.home-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.book-card {
+    border-radius: 0.9rem;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    background: #ffffff;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.book-cover-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.book-cover {
+    height: 230px;
+    object-fit: cover;
+}
+
+.book-price-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(220, 38, 38, 0.95);
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.book-category {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    border-radius: 999px;
+}
+
+.book-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.15rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-author {
+    font-size: 0.85rem;
+}
+

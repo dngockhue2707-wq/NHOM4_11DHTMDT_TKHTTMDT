@@ -1,0 +1,102 @@
+@model TiemSachWeb.Models.PhieuNhap
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Chi tiết phiếu nhập";
+}
+
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+    <div>
+        <div class="d-flex align-items-center gap-2">
+            <h3 class="fw-bold mb-0">Chi tiết phiếu nhập</h3>
+            <span class="badge bg-light text-dark border">#@Model.Id</span>
+        </div>
+        <div class="text-muted mt-1">Xem thông tin phiếu và danh sách sách đã nhập</div>
+    </div>
+
+    <a class="btn btn-outline-secondary" asp-action="Index">← Quay lại</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="text-muted small">Nhà cung cấp</div>
+                <div class="fw-semibold fs-6">@Model.NhaCungCap?.TenNCC</div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="text-muted small">Ngày nhập</div>
+                <div class="fw-semibold">@Model.NgayNhap?.ToString("dd/MM/yyyy")</div>
+            </div>
+
+            <div class="col-md-3 text-md-end">
+                <div class="text-muted small">Tổng tiền</div>
+                <div class="fw-bold text-danger fs-5">@($"{(Model.TongTien ?? 0m):n0} đ")</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <h5 class="mb-0 fw-bold">Danh sách sách nhập</h5>
+            <span class="badge bg-light text-dark border">
+                @(Model.ChiTietPhieuNhaps?.Count() ?? 0) dòng
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead class="table-light">
+                    <tr class="fw-semibold text-secondary">
+                        <th>Sách</th>
+                        <th style="width: 120px;">Số lượng</th>
+                        <th style="width: 170px;">Đơn giá</th>
+                        <th style="width: 190px;">Thành tiền</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @{
+                        decimal tong = 0m;
+                    }
+
+                    @if (Model.ChiTietPhieuNhaps == null || !Model.ChiTietPhieuNhaps.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">
+                                Phiếu nhập chưa có chi tiết.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var ct in Model.ChiTietPhieuNhaps)
+                        {
+                            var soLuong = ct.SoLuong ?? 0;
+                            var donGia = ct.DonGia ?? 0m;
+                            var thanhTien = donGia * soLuong;
+                            tong += thanhTien;
+
+                            <tr>
+                                <td class="fw-semibold">@ct.Sach?.TenSach</td>
+                                <td>@soLuong</td>
+                                <td>@($"{donGia:n0} đ")</td>
+                                <td class="fw-bold text-danger">@($"{thanhTien:n0} đ")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end fw-semibold">Tổng cộng</td>
+                        <td class="fw-bold text-danger">@($"{tong:n0} đ")</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>

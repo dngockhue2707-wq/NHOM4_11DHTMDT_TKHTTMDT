@@ -1,0 +1,188 @@
+@model TiemSachWeb.Models.DonHang
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Chi tiết đơn hàng (Admin)";
+    var trangThaiList = ViewBag.TrangThaiList as List<string>;
+    var shipperList = ViewBag.ShipperList as List<TiemSachWeb.Models.NguoiGiaoHang>;
+
+    bool khoaPhanCong =
+        Model.TrangThai == "Hoàn thành" ||
+        Model.TrangThai == "Đã hủy" ||
+        Model.TrangThai == "Giao thất bại";
+}
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">@TempData["Ok"]</div>
+}
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">@TempData["Err"]</div>
+}
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap mb-3">
+            <div>
+                <h4 class="mb-2">Đơn hàng #@Model.Id</h4>
+
+                <div class="mb-1">
+                    <span class="text-muted">Khách hàng: </span>
+                    <span class="fw-semibold">@(Model.TaiKhoan?.HoTen ?? Model.TaiKhoan?.Email)</span>
+
+                    @if (Model.TaiKhoan?.HoTen != null)
+                    {
+                        <span class="text-muted small ms-2">@Model.TaiKhoan.Email</span>
+                    }
+                </div>
+
+                <div class="text-muted">
+                    Ngày đặt: @Model.NgayDat?.ToString("dd/MM/yyyy HH:mm")
+                </div>
+
+                <div class="mt-2">
+                    <span class="text-muted">Người giao hàng: </span>
+
+                    @if (Model.NguoiGiaoHang != null)
+                    {
+                        <span class="fw-semibold">@Model.NguoiGiaoHang.HoTen</span>
+                        <span class="text-muted small ms-2">@Model.NguoiGiaoHang.SoDienThoai</span>
+                        @if (!string.IsNullOrWhiteSpace(Model.NguoiGiaoHang.KhuVuc))
+                        {
+                            <span class="text-muted small ms-2">(@Model.NguoiGiaoHang.KhuVuc)</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="badge bg-light text-dark border">Chưa phân công</span>
+                    }
+                </div>
+            </div>
+
+            <div class="mt-3 mt-md-0 text-md-end">
+                <div class="mb-1">
+                    <span class="text-muted">Địa chỉ giao: </span>
+                    <span class="fw-semibold">@Model.DiaChiGiao</span>
+                </div>
+                <div class="text-muted">
+                    Hình thức thanh toán: @Model.HinhThucThanhToan
+                </div>
+            </div>
+        </div>
+
+        <hr />
+
+        @if (khoaPhanCong)
+        {
+            <div class="alert alert-warning">
+                Đơn hàng đã kết thúc (<b>@Model.TrangThai</b>) nên không thể thay đổi trạng thái / phân công người giao hàng.
+            </div>
+        }
+
+        <form asp-action="CapNhatTrangThai" method="post" class="row g-3 align-items-end mb-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="col-md-3">
+                <label class="form-label">Trạng thái</label>
+                <select name="trangThai" class="form-select" @(khoaPhanCong ? "disabled" : "")>
+                    @if (trangThaiList != null && trangThaiList.Any())
+                    {
+                        foreach (var t in trangThaiList)
+                        {
+                            <option value="@t" selected="@(Model.TrangThai == t ? "selected" : null)">@t</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="@Model.TrangThai" selected>@Model.TrangThai</option>
+                    }
+                </select>
+
+                @if (khoaPhanCong)
+                {
+                    <input type="hidden" name="trangThai" value="@Model.TrangThai" />
+                }
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Người giao hàng</label>
+                <select name="idNguoiGiaoHang" class="form-select" @(khoaPhanCong ? "disabled" : "")>
+                    <option value="">-- Chưa phân công --</option>
+                    @if (shipperList != null)
+                    {
+                        foreach (var s in shipperList)
+                        {
+                            <option value="@s.Id" selected="@(Model.IdNguoiGiaoHang == s.Id ? "selected" : null)">
+                                @s.HoTen (@s.SoDienThoai)
+                            </option>
+                        }
+                    }
+                </select>
+
+                @if (khoaPhanCong)
+                {
+                    <input type="hidden" name="idNguoiGiaoHang" value="@(Model.IdNguoiGiaoHang?.ToString() ?? "")" />
+                }
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Ghi chú</label>
+                <input name="ghiChu" class="form-control" @(khoaPhanCong ? "disabled" : "") />
+                @if (khoaPhanCong)
+                {
+                    <input type="hidden" name="ghiChu" value="" />
+                }
+            </div>
+
+            <div class="col-md-2 d-grid">
+                <button type="submit"
+                        class="btn btn-success mt-3 mt-md-0"
+                        @(khoaPhanCong ? "disabled" : "")>
+                    Cập nhật
+                </button>
+            </div>
+        </form>
+
+        <h5 class="mt-3 mb-2">Sách</h5>
+
+        <table class="table table-bordered align-middle mb-3">
+            <thead class="table-light">
+                <tr class="fw-semibold text-secondary">
+                    <th>Sách</th>
+                    <th style="width: 140px;">Đơn giá</th>
+                    <th style="width: 120px;">Số lượng</th>
+                    <th style="width: 160px;">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.ChiTietDonHangs)
+                {
+                    var soLuong = c.SoLuong ?? 0;
+                    var donGia = c.Gia ?? 0m;
+                    var thanhTien = donGia * soLuong;
+
+                    <tr>
+                        <td>@c.Sach?.TenSach</td>
+                        <td>@($"{donGia:n0} đ")</td>
+                        <td>@soLuong</td>
+                        <td class="fw-semibold text-danger">@($"{thanhTien:n0} đ")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="fw-bold fs-5">
+                Tổng tiền:
+                <span class="text-danger">@($"{(Model.TongTien ?? 0m):n0} đ")</span>
+            </div>
+
+            <div>
+                <a asp-action="Index" class="btn btn-outline-secondary me-2">Quay lại</a>
+                <a asp-action="LichSu" asp-route-id="@Model.Id" class="btn btn-outline-primary">Xem lịch sử trạng thái</a>
+            </div>
+        </div>
+    </div>
+</div>

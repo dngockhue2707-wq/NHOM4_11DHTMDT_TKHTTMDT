@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Người giao hàng</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+    <style>
+        .shipper-wrap { background: #f6f7fb; min-height: 100vh; }
+        .shipper-topbar { background: #0b1220; }
+        .shipper-brand { font-weight: 800; letter-spacing: .6px; }
+        .shipper-sidebar { width: 270px; background: #0f172a; color: #cbd5e1; min-height: 100vh; }
+        .shipper-sidebar .section-title {
+            font-size: .75rem; text-transform: uppercase; letter-spacing: .08em;
+            color: #94a3b8; margin: 1.2rem 1rem .5rem;
+        }
+        .shipper-link {
+            display: flex; align-items: center; gap: .6rem;
+            padding: .65rem 1rem; border-radius: 12px;
+            color: #cbd5e1; text-decoration: none;
+        }
+        .shipper-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+        .shipper-link.active {
+            background: rgba(59,130,246,.18); color: #fff;
+            border: 1px solid rgba(59,130,246,.25);
+        }
+        .shipper-content { padding: 1.5rem; }
+        .shipper-card { border-radius: 16px; border: 1px solid #e5e7eb; }
+        .shipper-page-title { font-weight: 800; color: #0f172a; }
+        .shipper-breadcrumb { color: #64748b; }
+        .shipper-userbtn { color: #e2e8f0; text-decoration: none; }
+        .shipper-userbtn:hover { color: #fff; }
+
+        @@media (max-width: 991.98px) {
+            .shipper-sidebar { width: 100%; min-height: auto; }
+        }
+    </style>
+
+    @RenderSection("Styles", false)
+</head>
+
+<body class="shipper-wrap">
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    bool IsActive(string controller, string action)
+        => string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase);
+}
+
+    <nav class="navbar shipper-topbar navbar-dark px-3">
+        <span class="navbar-brand shipper-brand">
+            <i class="bi bi-truck me-2"></i>NGƯỜI GIAO HÀNG
+        </span>
+
+        <div class="d-flex align-items-center gap-3">
+            <span class="text-light small">@User.Identity?.Name</span>
+            <a asp-controller="TaiKhoan" asp-action="DangXuat" class="shipper-userbtn">Đăng xuất</a>
+        </div>
+    </nav>
+
+    <div class="d-flex">
+        <aside class="shipper-sidebar p-2">
+            <div class="section-title">Tổng quan</div>
+
+            <a asp-controller="NguoiGiaoHang" asp-action="Dashboard"
+               class="shipper-link @(IsActive("NguoiGiaoHang","Dashboard") ? "active" : "")">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+
+            <div class="section-title">Đơn hàng</div>
+
+            <a asp-controller="NguoiGiaoHang" asp-action="Don"
+               class="shipper-link @(IsActive("NguoiGiaoHang","Don") ? "active" : "")">
+                <i class="bi bi-receipt"></i> Đơn được phân công
+            </a>
+
+            <div class="section-title">Khác</div>
+
+            <a asp-controller="Home" asp-action="Index" class="shipper-link">
+                <i class="bi bi-house"></i> Về trang chủ
+            </a>
+        </aside>
+
+        <main class="flex-fill shipper-content">
+            <h4 class="shipper-page-title mb-2">@ViewData["Title"]</h4>
+            <div class="shipper-breadcrumb mb-3">Khu vực Người giao hàng</div>
+
+            <div class="card shipper-card shadow-sm">
+                <div class="card-body">
+                    @RenderBody()
+                </div>
+            </div>
+
+            <div class="text-center small mt-4 text-muted">
+                © @DateTime.Now.Year · Tiệm Sách · Người giao hàng
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", false)
+</body>
+</html>

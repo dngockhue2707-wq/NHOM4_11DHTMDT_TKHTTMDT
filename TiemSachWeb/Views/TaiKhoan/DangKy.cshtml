@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-4 text-center">Đăng ký tài khoản</h4>
+
+                @if (ViewBag.Loi != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Loi</div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Họ tên</label>
+                        <input name="hoTen" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input name="email" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <input name="matKhau" type="password" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Xác nhận mật khẩu</label>
+                        <input name="xacNhanMatKhau" type="password" class="form-control" />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

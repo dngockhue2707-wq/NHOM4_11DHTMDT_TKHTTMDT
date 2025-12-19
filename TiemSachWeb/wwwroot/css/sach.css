@@ -1,0 +1,144 @@
+
+.shop-title{
+    font-size:1.35rem;
+    font-weight:900;
+    margin:0;
+    color:#111827;
+}
+
+.shop-sub{
+    color:#6b7280;
+    font-size:.9rem;
+}
+
+.filter-card{
+    border:0;
+    border-radius:16px;
+    box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+
+.filter-card .form-control,
+.filter-card .form-select{
+    border-radius:12px;
+}
+
+.filter-card .form-control:focus,
+.filter-card .form-select:focus{
+    box-shadow:0 0 0 .2rem rgba(13,110,253,.12);
+}
+
+.btn-filter{
+    border-radius:12px;
+    font-weight:800;
+    padding:.55rem 1rem;
+}
+
+.book-grid{
+    row-gap:18px;
+}
+
+.book-card{
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    overflow:hidden;
+    background:#ffffff;
+    transition:transform .15s ease, box-shadow .15s ease;
+    height:100%;
+}
+
+.book-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(15,23,42,.12);
+}
+
+.book-media{
+    position:relative;
+    background:#f3f4f6;
+}
+
+.book-cover{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+}
+
+.price-pill{
+    position:absolute;
+    right:10px;
+    bottom:10px;
+    background:rgba(220,38,38,.95);
+    color:#ffffff;
+    padding:4px 10px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:.82rem;
+}
+
+.book-body{
+    padding:12px 12px 14px;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+
+.book-cat{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:.72rem;
+    font-weight:800;
+    color:#374151;
+    background:#f3f4f6;
+    border:1px solid #e5e7eb;
+    padding:3px 10px;
+    border-radius:999px;
+    width:fit-content;
+}
+
+.book-name{
+    font-size:.95rem;
+    font-weight:900;
+    color:#111827;
+    margin:8px 0 2px;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    min-height:2.6em;
+}
+
+.book-author{
+    font-size:.85rem;
+    color:#6b7280;
+    margin:0 0 12px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.book-actions{
+    display:flex;
+    gap:10px;
+    margin-top:auto;
+}
+
+.book-actions .btn{
+    border-radius:12px;
+    font-weight:800;
+}
+
+.btn-view{
+    background:#ffffff;
+}
+
+.btn-cart{
+    color:#ffffff;
+}
+
+.empty-card{
+    border:0;
+    border-radius:16px;
+    box-shadow:0 10px 24px rgba(0,0,0,.08);
+}

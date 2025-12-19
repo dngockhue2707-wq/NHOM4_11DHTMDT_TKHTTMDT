@@ -1,0 +1,57 @@
+@model TiemSachWeb.Models.Sach
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm sách";
+}
+
+<h3 class="mb-3">Thêm sách mới</h3>
+
+<form asp-action="TaoMoi" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Tên sách</label>
+        <input asp-for="TenSach" class="form-control" />
+        <span asp-validation-for="TenSach" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tác giả</label>
+        <input asp-for="TacGia" class="form-control" />
+        <span asp-validation-for="TacGia" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Thể loại</label>
+        <input asp-for="TheLoai" class="form-control" />
+        <span asp-validation-for="TheLoai" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Loại sách</label>
+        <input asp-for="LoaiSach" class="form-control" />
+        <span asp-validation-for="LoaiSach" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Giá</label>
+        <input asp-for="Gia" class="form-control" type="number" step="1000" />
+        <span asp-validation-for="Gia" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ảnh bìa (url)</label>
+        <input asp-for="AnhBia" class="form-control" />
+        <span asp-validation-for="AnhBia" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mô tả</label>
+        <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="MoTa" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+    <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</form>

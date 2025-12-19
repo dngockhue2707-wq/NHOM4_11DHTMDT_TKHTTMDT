@@ -1,0 +1,77 @@
+@model IEnumerable<TiemSachWeb.Models.DonHang>
+@{
+    Layout = "_NguoiGiaoHangLayout";
+    ViewData["Title"] = "Đơn được phân công";
+    var trangThai = ViewBag.TrangThai as string;
+
+    string Badge(string? tt)
+    {
+        tt ??= "";
+        if (tt == "Chờ nhận") return "bg-success";
+        if (tt == "Đang giao") return "bg-warning text-dark";
+        if (tt == "Hoàn thành") return "bg-dark";
+        if (tt == "Giao thất bại") return "bg-danger";
+        return "bg-secondary";
+    }
+}
+
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">@TempData["Ok"]</div>
+}
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">@TempData["Err"]</div>
+}
+
+<div class="d-flex gap-2 mb-3 flex-wrap">
+    <a class="btn btn-outline-primary" asp-action="Don">Tất cả</a>
+    <a class="btn btn-outline-success" asp-action="Don" asp-route-trangThai="Chờ nhận">Chờ nhận</a>
+    <a class="btn btn-outline-warning" asp-action="Don" asp-route-trangThai="Đang giao">Đang giao</a>
+    <a class="btn btn-outline-dark" asp-action="Don" asp-route-trangThai="Hoàn thành">Hoàn thành</a>
+    <a class="btn btn-outline-danger" asp-action="Don" asp-route-trangThai="Giao thất bại">Giao thất bại</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:90px;">Mã</th>
+                    <th style="width:170px;">Ngày đặt</th>
+                    <th style="width:160px;">Tổng tiền</th>
+                    <th>Địa chỉ</th>
+                    <th style="width:160px;">Trạng thái</th>
+                    <th style="width:220px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td class="fw-bold">#@x.Id</td>
+                    <td>@(x.NgayDat?.ToString("dd/MM/yyyy HH:mm"))</td>
+                    <td class="fw-semibold">@(x.TongTien?.ToString("N0"))</td>
+                    <td>@x.DiaChiGiao</td>
+                    <td>
+                        <span class="badge @Badge(x.TrangThai)">@x.TrangThai</span>
+                    </td>
+                    <td class="text-nowrap">
+                        @if (x.TrangThai == "Chờ nhận")
+                        {
+                            <form method="post" asp-action="NhanDon" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@x.Id" />
+                                <button class="btn btn-sm btn-success" type="submit">Nhận đơn</button>
+                            </form>
+                        }
+
+                        <a class="btn btn-sm btn-primary" asp-action="ChiTiet" asp-route-id="@x.Id">Chi tiết</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

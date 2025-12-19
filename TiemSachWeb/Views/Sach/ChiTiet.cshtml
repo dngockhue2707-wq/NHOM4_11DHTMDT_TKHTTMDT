@@ -1,0 +1,212 @@
+@model TiemSachWeb.Models.Sach
+
+@{
+    ViewData["Title"] = "Thông tin chi tiết sách";
+    double diemTB = ViewBag.DiemTrungBinh ?? 0;
+    int soDanhGia = ViewBag.SoDanhGia ?? 0;
+    int soLuongDaBan = ViewBag.SoLuongDaBan ?? 0;
+
+    int saoFull = (int)Math.Floor(diemTB);
+    bool saoHalf = (diemTB - saoFull) >= 0.5;
+}
+
+<style>
+    .p-wrap{padding-top:18px}
+    .p-card{border:0;border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.08);overflow:hidden;background:#fff}
+    .p-media{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);padding:18px}
+    .p-img{width:100%;max-height:440px;object-fit:contain;border-radius:16px}
+    .p-body{padding:18px}
+    .p-title{font-weight:900;margin:0 0 4px;color:#111827}
+    .p-author{color:#6b7280;margin:0 0 10px}
+    .p-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #e5e7eb;background:#f3f4f6;color:#374151;
+            border-radius:999px;padding:4px 10px;font-weight:800;font-size:.78rem}
+    .p-price{font-weight:900;color:#dc2626;font-size:1.9rem;margin:10px 0}
+    .p-meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:#374151}
+    .p-stars{display:inline-flex;align-items:center;gap:4px}
+    .p-stars i{color:#f59e0b}
+    .p-meta small{color:#6b7280}
+    .p-desc{color:#111827;line-height:1.6;margin:14px 0 0}
+    .p-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
+    .qty{max-width:110px}
+    .btn-cta{border-radius:12px;font-weight:900;padding:.55rem 1rem}
+    .btn-ghost{border-radius:12px;font-weight:900}
+    .sec-title{font-weight:900;margin:0 0 10px}
+    .review-card{border:1px solid #e5e7eb;border-radius:16px;padding:14px;background:#fff}
+    .review-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .review-name{font-weight:900;color:#111827}
+    .review-date{color:#6b7280;font-size:.85rem}
+    .review-star{color:#f59e0b;font-weight:900}
+    .form-card{border:0;border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.08);background:#fff}
+    .form-card .form-control,.form-card .form-select{border-radius:12px}
+    .form-card .form-control:focus,.form-card .form-select:focus{box-shadow:0 0 0 .2rem rgba(13,110,253,.12)}
+</style>
+
+<div class="p-wrap">
+    <div class="p-card">
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <div class="p-media">
+                    <img class="p-img"
+                         src="@Url.Content("~/images/sach/" + (string.IsNullOrEmpty(Model.AnhBia) ? "no-image.png" : Model.AnhBia))"
+                         alt="@Model.TenSach" />
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="p-body">
+                    <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                        <div>
+                            <h2 class="p-title">@Model.TenSach</h2>
+                            <div class="p-author">@Model.TacGia</div>
+                        </div>
+
+                        <span class="p-chip"><i class="bi bi-tag"></i>@Model.TheLoai</span>
+                        <span class="badge bg-light text-dark border">
+                            @Model.LoaiSach
+                        </span>
+
+                    </div>
+
+                    <div class="p-price">@((Model.Gia ?? 0).ToString("n0")) đ</div>
+
+                    <div class="p-meta">
+                        <div class="p-stars">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (i <= saoFull)
+                                {
+                                    <i class="bi bi-star-fill"></i>
+                                }
+                                else if (i == saoFull + 1 && saoHalf)
+                                {
+                                    <i class="bi bi-star-half"></i>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-star"></i>
+                                }
+                            }
+                            <span class="ms-1 fw-bold">@diemTB.ToString("0.0")</span>
+                            <small class="ms-1">(@soDanhGia đánh giá)</small>
+                        </div>
+
+                        <div class="ms-md-2">
+                            <span class="text-success fw-bold"><i class="bi bi-bag-check me-1"></i>@soLuongDaBan</span>
+                            <small>đã bán</small>
+                        </div>
+                    </div>
+
+                    <div class="p-desc">@Model.MoTa</div>
+
+                    <form method="get" asp-controller="GioHang" asp-action="Them" class="p-actions">
+                        <input type="hidden" name="idSach" value="@Model.Id" />
+
+                        <div class="qty">
+                            <label class="form-label fw-bold mb-1">Số lượng</label>
+                            <input type="number" name="soLuong" value="1" min="1" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-cta">
+                            <i class="bi bi-cart-plus me-1"></i> Thêm vào giỏ
+                        </button>
+
+                        <a class="btn btn-outline-secondary btn-ghost"
+                           asp-controller="Sach" asp-action="Index">
+                            <i class="bi bi-arrow-left me-1"></i> Quay lại
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <div class="form-card mt-4">
+            <div class="card-body p-3 p-md-4">
+                <h5 class="sec-title"><i class="bi bi-chat-square-heart me-1"></i>Đánh giá sách</h5>
+                <div class="text-muted small mb-3">Chia sẻ cảm nhận để giúp người khác chọn sách phù hợp.</div>
+
+                <form method="post" asp-controller="DanhGia" asp-action="TaoMoi">
+                    <input type="hidden" name="idSach" value="@Model.Id" />
+
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Số sao</label>
+                            <select name="soSao" class="form-select">
+                                <option value="5" selected>5 sao</option>
+                                <option value="4">4 sao</option>
+                                <option value="3">3 sao</option>
+                                <option value="2">2 sao</option>
+                                <option value="1">1 sao</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-9">
+                            <label class="form-label fw-bold">Bình luận</label>
+                            <textarea name="binhLuan" class="form-control" rows="3" placeholder="Viết vài dòng cảm nhận..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-3">
+                        <button type="submit" class="btn btn-primary btn-cta">
+                            <i class="bi bi-send me-1"></i> Gửi đánh giá
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+
+    <div class="mt-4">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h5 class="sec-title mb-0"><i class="bi bi-stars me-1"></i>Đánh giá từ người mua</h5>
+            <div class="text-muted small">@soDanhGia đánh giá</div>
+        </div>
+
+        @if (Model.DanhGias != null && Model.DanhGias.Any())
+        {
+            <div class="row g-3">
+                @foreach (var dg in Model.DanhGias.OrderByDescending(x => x.NgayDanhGia))
+                {
+                    <div class="col-12">
+                        <div class="review-card">
+                            <div class="review-head">
+                                <div>
+                                    <div class="review-name">@(dg.TaiKhoan?.HoTen ?? dg.TaiKhoan?.Email)</div>
+                                    <div class="review-date">@dg.NgayDanhGia?.ToString("dd/MM/yyyy HH:mm")</div>
+                                </div>
+                                <div class="review-star">
+                                    <i class="bi bi-star-fill me-1"></i>@dg.SoSao
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(dg.BinhLuan))
+                            {
+                                <div class="mt-2">@dg.BinhLuan</div>
+                            }
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <div class="mt-2">
+                                    <a asp-controller="DanhGia" asp-action="XoaAdmin" asp-route-id="@dg.Id" class="text-danger fw-bold">
+                                        <i class="bi bi-trash me-1"></i>Xóa
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="fw-semibold">Chưa có đánh giá</div>
+                    <div class="text-muted small">Hãy là người đầu tiên để lại nhận xét cho cuốn sách này nha.</div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

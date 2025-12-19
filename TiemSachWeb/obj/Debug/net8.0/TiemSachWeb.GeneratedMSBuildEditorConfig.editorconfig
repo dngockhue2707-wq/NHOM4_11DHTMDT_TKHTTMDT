@@ -1,0 +1,167 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = TiemSachWeb
+build_property.RootNamespace = TiemSachWeb
+build_property.ProjectDir = D:\HK1_2025_nam4\tktmdt_web_ck\TiemSachWeb\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\HK1_2025_nam4\tktmdt_web_ck\TiemSachWeb
+build_property._RazorSourceGeneratorDebug = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminDanhGia/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5EYW5oR2lhXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminDonHang/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Eb25IYW5nXENoaVRpZXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminDonHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Eb25IYW5nXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminDonHang/LichSu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Eb25IYW5nXExpY2hTdS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminNguoiGiaoHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5OZ3VvaUdpYW9IYW5nXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminNguoiGiaoHang/Sua.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5OZ3VvaUdpYW9IYW5nXFN1YS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminNguoiGiaoHang/TaoMoi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5OZ3VvaUdpYW9IYW5nXFRhb01vaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminNhapKho/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5OaGFwS2hvXENoaVRpZXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminNhapKho/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5OaGFwS2hvXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminNhapKho/TaoMoi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5OaGFwS2hvXFRhb01vaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminSach/ChinhSua.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5TYWNoXENoaW5oU3VhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminSach/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5TYWNoXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminSach/TaoMoi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5TYWNoXFRhb01vaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminSach/Xoa.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5TYWNoXFhvYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/AdminTaiKhoan/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5UYWlLaG9hblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/DonHang/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uSGFuZ1xDaGlUaWV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/DonHang/LichSu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uSGFuZ1xMaWNoU3UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/DonHang/ThanhToan.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uSGFuZ1xUaGFuaFRvYW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/GioHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lvSGFuZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/NguoiGiaoHang/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lHaWFvSGFuZ1xDaGlUaWV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/NguoiGiaoHang/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lHaWFvSGFuZ1xEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/NguoiGiaoHang/Don.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lHaWFvSGFuZ1xEb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Sach/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FjaFxDaGlUaWV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Sach/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FjaFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Shared/_NguoiGiaoHangLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9OZ3VvaUdpYW9IYW5nTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/TaiKhoan/DangKy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5cRGFuZ0t5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/TaiKhoan/DangNhap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5cRGFuZ05oYXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/TaiKhoan/KhongDuQuyen.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5cS2hvbmdEdVF1eWVuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/HK1_2025_nam4/tktmdt_web_ck/TiemSachWeb/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-rhzcihfdk7

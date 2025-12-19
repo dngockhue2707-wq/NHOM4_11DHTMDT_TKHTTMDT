@@ -1,0 +1,41 @@
+@model IEnumerable<TiemSachWeb.Models.Sach>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý sách";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <form method="get" class="d-flex" style="max-width:300px">
+        <input type="text" name="search" value="@Context.Request.Query["search"]" class="form-control me-2" placeholder="Tìm tên sách" />
+        <button type="submit" class="btn btn-outline-primary">Tìm</button>
+    </form>
+    <a class="btn btn-primary" asp-action="TaoMoi">Thêm sách mới</a>
+</div>
+
+<table class="table table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Tên sách</th>
+            <th>Thể loại</th>
+            <th>Giá</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.TenSach</td>
+            <td>@s.TheLoai</td>
+            <td>@((s.Gia ?? 0).ToString("n0")) đ</td>
+            <td>
+                <a class="btn btn-sm btn-outline-secondary" asp-action="ChinhSua" asp-route-id="@s.Id">Sửa</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Xoa" asp-route-id="@s.Id">Xóa</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

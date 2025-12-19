@@ -1,0 +1,92 @@
+@model IEnumerable<TiemSachWeb.Models.NguoiGiaoHang>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Người giao hàng";
+    var search = ViewBag.Search as string;
+    var trangThai = ViewBag.TrangThai as string;
+    string[] dsTrangThai = new[] { "", "Rảnh", "Đang giao", "Tạm nghỉ" };
+}
+
+<h3 class="mb-3 fw-bold">Quản lý người giao hàng</h3>
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">@TempData["Ok"]</div>
+}
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">@TempData["Err"]</div>
+}
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input class="form-control" name="search" value="@search" placeholder="Tìm theo tên / SĐT / biển số" />
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="trangThai">
+            @foreach (var t in dsTrangThai)
+            {
+                if (string.IsNullOrEmpty(t))
+                {
+                    <option value="" selected="@(string.IsNullOrEmpty(trangThai) ? "selected" : null)">Tất cả trạng thái</option>
+                }
+                else
+                {
+                    <option value="@t" selected="@(trangThai == t ? "selected" : null)">@t</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Lọc</button>
+    </div>
+    <div class="col-md-2">
+        <a class="btn btn-success w-100" asp-action="TaoMoi">+ Thêm</a>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:80px;">ID</th>
+                    <th>Họ tên</th>
+                    <th style="width:140px;">SĐT</th>
+                    <th style="width:140px;">Biển số</th>
+                    <th style="width:160px;">Khu vực</th>
+                    <th style="width:140px;">Trạng thái</th>
+                    <th style="width:300px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td>@x.Id</td>
+                    <td>@x.HoTen</td>
+                    <td>@x.SoDienThoai</td>
+                    <td>@x.BienSoXe</td>
+                    <td>@x.KhuVuc</td>
+                    <td>@x.TrangThai</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Sua" asp-route-id="@x.Id">Sửa</a>
+
+                        <form method="post" asp-action="ResetMatKhau" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@x.Id" />
+                            <button class="btn btn-sm btn-outline-dark" type="submit">Reset MK</button>
+                        </form>
+
+                        <form method="post" asp-action="Xoa" class="d-inline" onsubmit="return confirm('Xóa shipper này?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@x.Id" />
+                            <button class="btn btn-sm btn-danger" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
